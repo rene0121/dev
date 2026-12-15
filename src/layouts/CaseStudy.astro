@@ -1,0 +1,69 @@
+---
+import Base from './Base.astro';
+
+interface Props {
+  frontmatter: {
+    title: string;
+    description: string;
+    eyebrow: string;
+    role: string;
+    team: string;
+    when: string;
+    stack: string[];
+    note: string;
+    credits?: string;
+  };
+}
+const { frontmatter: fm } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title={`${fm.title} · Rene Hofilena`} description={fm.description}>
+  <div class="wrap cs">
+    <p class="back"><a href={`${base}/#work`}><span aria-hidden="true">←</span> All work</a></p>
+    <div class="cs-grid">
+      <aside class="meta" aria-label="Project facts">
+        <dl>
+          <div><dt>Role</dt><dd>{fm.role}</dd></div>
+          <div><dt>Team</dt><dd>{fm.team}</dd></div>
+          <div><dt>When</dt><dd>{fm.when}</dd></div>
+          <div><dt>Stack</dt><dd><ul class="tags">{fm.stack.map((s) => <li class="tag">{s}</li>)}</ul></dd></div>
+          {fm.credits && <div><dt>Credits</dt><dd>{fm.credits}</dd></div>}
+        </dl>
+        <p class="meta-note">{fm.note}</p>
+      </aside>
+      <article class="prose">
+        <p class="eyebrow">{fm.eyebrow}</p>
+        <h1>{fm.title}</h1>
+        <slot />
+      </article>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .cs { padding-block: 40px 72px; }
+  .back { margin: 0 0 28px; }
+  .back a { text-decoration: none; font-weight: 600; }
+  .cs-grid { display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; }
+  .meta { flex: 1 1 260px; min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px; position: sticky; top: 24px; }
+  .meta dl { margin: 0; display: flex; flex-direction: column; gap: 16px; }
+  .meta dt { font-size: 13px; color: var(--muted); }
+  .meta dd { margin: 4px 0 0; font-weight: 600; }
+  .meta .tags { margin-top: 6px; }
+  .meta-note { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  .prose { flex: 999 1 640px; min-width: 0; max-width: 760px; }
+  .prose h1 { font-size: clamp(32px, 4vw, 44px); margin: 12px 0 20px; }
+  .prose :global(h2) { font-size: 26px; margin: 40px 0 12px; }
+  .prose :global(p), .prose :global(li) { font-size: 17px; line-height: 1.7; color: var(--ink-2); }
+  .prose :global(strong) { color: var(--ink); }
+  .prose :global(code) { font-family: var(--mono); font-size: 0.88em; background: var(--chip); padding: 2px 5px; border-radius: 4px; }
+  .prose :global(pre) { background: #15171c !important; color: #e6e7ea; padding: 18px 20px; border-radius: 10px; overflow-x: auto; font-size: 14px; line-height: 1.55; }
+  .prose :global(pre code) { background: none; padding: 0; color: inherit; }
+  .prose :global(.lead) { font-size: 19px; color: var(--ink); }
+  .prose :global(.flow) { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0 16px; padding: 0; list-style: none; }
+  .prose :global(.flow li) { font-size: 14px; font-weight: 600; padding: 10px 14px; border-radius: 10px; border: 1px solid #c9cac4; background: var(--card); color: var(--ink); }
+  .prose :global(.flow li.arrow) { border: 0; background: none; padding: 0; color: var(--muted); font-family: var(--mono); font-weight: 400; }
+  .prose :global(.flow li.key) { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .prose :global(.callout) { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 4px 22px; margin-top: 32px; }
+  @media (max-width: 960px) { .meta { position: static; } }
+</style>

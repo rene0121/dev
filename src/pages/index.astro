@@ -1,0 +1,174 @@
+---
+import Base from '../layouts/Base.astro';
+import { person, featured, more, jobs, skills } from '../data/site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base
+  title="Rene Hofilena · Software Engineer"
+  description="Rene Hofilena: software engineer working in C++, networking and real-time systems. U.S. Navy veteran, DigiPen BS in Computer Science and Game Design (Dec 2026)."
+>
+  <section class="wrap hero" id="top">
+    <p class="eyebrow">Software engineer · open to roles from January 2027</p>
+    <h1>I build real-time systems in C++ and ship them with a team.</h1>
+    <p class="lede">
+      Contract software engineer and producer at Tactical Affairs, on a team building an AR training simulator.
+      Before that, five years as a nuclear electrician on U.S. Navy submarines.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href={`${base}/Rene-Hofilena-Resume.pdf`}>Download resume</a>
+      <a class="btn" href={person.github}>GitHub</a>
+      <a class="btn" href={`mailto:${person.email}`}>Email me</a>
+    </div>
+    <dl class="facts">
+      <div><dt>Education</dt><dd>BS Computer Science and Game Design, DigiPen, Dec 2026</dd></div>
+      <div><dt>Current</dt><dd>Contract SWE since Apr 2026</dd></div>
+      <div><dt>Service</dt><dd>U.S. Navy veteran, 2016–2021</dd></div>
+      <div><dt>Clearance</dt><dd>Former Secret (inactive)</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap section" id="work" aria-labelledby="work-h">
+    <h2 id="work-h">Featured work</h2>
+    <div class="cards">
+      {featured.map((p) => (
+        <article class:list={['card', { pending: p.status === 'in-progress' }]}>
+          <div class="card-body">
+            <p class:list={['kind', { warn: p.status === 'in-progress' }]}>{p.kind}</p>
+            <h3>{p.href ? <a href={`${base}/${p.href}`}>{p.title}</a> : p.title}</h3>
+            <p><strong>Problem:</strong> {p.problem}</p>
+            <p><strong>Built:</strong> {p.built}</p>
+            <ul class="tags">{p.tags.map((t) => <li class="tag">{t}</li>)}</ul>
+            {p.href && <a class="more" href={`${base}/${p.href}`}>Read the case study <span aria-hidden="true">→</span></a>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="more-h">
+    <h2 id="more-h" class="h-small">More projects</h2>
+    <ul class="grid">
+      {more.map((m) => (
+        <li class="mini">
+          <span class="mini-title">{m.title}</span>
+          <span class="mini-line">{m.line}</span>
+          <span class="mini-stack">{m.stack}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="note">Course code is owned by DigiPen, so it isn’t public. Case studies show excerpts of my own code, and I’m glad to walk through more in an interview.</p>
+  </section>
+
+  <section class="band" id="experience" aria-labelledby="exp-h">
+    <div class="wrap split">
+      <div class="main-col">
+        <h2 id="exp-h">Experience</h2>
+        <ol class="timeline">
+          {jobs.map((j) => (
+            <li>
+              <div class="row"><h3>{j.role}</h3><span class="when">{j.when}</span></div>
+              <p class="org">{j.org}</p>
+              <p>{j.what}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="side-col">
+        <h2 class="h-small">Skills</h2>
+        {skills.map((s) => (
+          <div class="skill-group">
+            <h3>{s.group}</h3>
+            <ul class="pills">{s.items.map((i) => <li>{i}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap split" id="about" aria-labelledby="about-h">
+    <div class="main-col">
+      <h2 id="about-h">About</h2>
+      <p class="body">
+        I spent five years in the Navy’s nuclear program, keeping electrical systems running aboard submarines,
+        where you read the procedure, verify before you trust, and write it down for the next watch.
+        I bring the same habits to software: understand the system, test the change, and leave it easier for the next person.
+      </p>
+      <p class="body">
+        At DigiPen I’ve worked on teams of 3 to 16, often as both programmer and producer, so I’m comfortable
+        owning a system and also keeping a team’s schedule honest. I use AI coding tools at work, and I review and test what they produce.
+      </p>
+    </div>
+    <aside class="side-col contact" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h" class="h-small">Contact</h2>
+      <p>Open to software engineer roles starting January 2027. {person.location}.</p>
+      <a href={`mailto:${person.email}`}>{person.email}</a>
+      {person.linkedin && <a href={person.linkedin}>LinkedIn</a>}
+      <a href={person.github}>github.com/rene0121</a>
+    </aside>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: 88px 56px; display: flex; flex-direction: column; gap: 22px; }
+  .hero h1 { font-size: clamp(36px, 5.2vw, 56px); max-width: 880px; }
+  .lede { margin: 0; font-size: 19px; color: var(--ink-2); max-width: 720px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 20px 0 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  .facts div { padding: 16px 20px; border-right: 1px solid var(--line); }
+  .facts div:last-child { border-right: 0; }
+  .facts dt { font-size: 13px; color: var(--muted); }
+  .facts dd { margin: 4px 0 0; font-weight: 600; }
+  .section { padding-block: 32px 48px; display: flex; flex-direction: column; gap: 22px; }
+  h2 { font-size: 32px; }
+  .h-small { font-size: 24px; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; }
+  .card.pending { border-style: dashed; background: transparent; }
+  .card-body { padding: 22px; display: flex; flex-direction: column; gap: 12px; flex-grow: 1; }
+  .card-body p { margin: 0; font-size: 15px; color: var(--ink-2); }
+  .card-body strong { color: var(--ink); }
+  .card h3 { font-size: 21px; }
+  .card h3 a { color: var(--ink); text-decoration: none; }
+  .card h3 a:hover { color: var(--accent); }
+  .kind { font-size: 12px !important; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent) !important; }
+  .kind.warn { color: var(--warn) !important; }
+  .more { margin-top: auto; padding-top: 6px; font-weight: 600; }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .mini { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+  .mini-title { font-weight: 600; }
+  .mini-line { font-size: 14px; color: var(--ink-2); }
+  .mini-stack { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .note { margin: 0; font-size: 14px; color: var(--muted); }
+  .band { background: var(--card); border-block: 1px solid var(--line); }
+  .split { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+  .band .split { padding-block: 56px; }
+  .main-col { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+  .side-col { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+  .timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 26px; }
+  .timeline li { padding-left: 20px; border-left: 2px solid var(--line); }
+  .timeline h3 { font-family: var(--body); font-size: 17px; font-weight: 600; }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+  .when, .org { font-size: 14px; color: var(--muted); }
+  .org { margin: 4px 0 6px; }
+  .timeline p:last-child { margin: 0; font-size: 15px; color: var(--ink-2); }
+  .skill-group h3 { font-family: var(--body); font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+  .pills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .pills li { font-size: 14px; padding: 5px 10px; border-radius: 999px; border: 1px solid #d6d7d2; }
+  #about { padding-block: 56px; }
+  .body { margin: 0; font-size: 17px; line-height: 1.65; color: var(--ink-2); }
+  .contact { background: var(--ink); color: #fff; border-radius: 12px; padding: 28px; gap: 12px; }
+  .contact p { margin: 0; color: #c9ccd3; font-size: 15px; }
+  .contact a { color: #fff; font-weight: 600; overflow-wrap: anywhere; }
+  .contact a:hover { color: #c7d7fe; }
+  @media (max-width: 900px) {
+    .cards, .grid { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .facts div:nth-child(2) { border-right: 0; }
+    .facts div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  }
+  @media (max-width: 480px) {
+    .facts { grid-template-columns: 1fr; }
+    .facts div { border-right: 0; border-bottom: 1px solid var(--line); }
+    .facts div:last-child { border-bottom: 0; }
+  }
+</style>
