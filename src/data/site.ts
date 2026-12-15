@@ -4,7 +4,7 @@ export const person = {
   name: 'Rene Hofilena',
   email: 'Hofilena0906@hotmail.com',
   github: 'https://github.com/rene0121',
-  linkedin: '', // add the LinkedIn URL here; the link shows up once this is set
+  linkedin: 'https://www.linkedin.com/in/rene-hofilena/',
   location: 'Based near Seattle, WA',
 };
 

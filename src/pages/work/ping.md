@@ -12,7 +12,7 @@ note: Course project. DigiPen owns the code, so the source isn't public. I'm gla
 
 <p class="lead">A command-line ping that talks ICMP directly: it builds each echo request byte by byte, sends it once per second, and reports reply size, round-trip time and TTL, matching the output of the Windows <code>ping</code> tool.</p>
 
-<!-- SCREENSHOT: terminal run against 127.0.0.1 and a public host (add as /public/work/ping-run.png or a GIF) -->
+<!-- TODO: terminal run on Windows (needs admin), e.g. /dev/work/ping-run.png -->
 
 ## Problem and constraints
 
@@ -38,6 +38,11 @@ Ping is the first tool anyone reaches for when a network is acting up. The assig
 - **Non-blocking receive.** The socket is switched to non-blocking mode, so the receive loop can poll, enforce a one-second timeout, and still respond instantly to Ctrl+C through an atomic flag set by a console handler.
 - **Reading the reply.** A raw socket hands back the full IPv4 packet, so the code reads the header length from the first byte to find where ICMP starts, and pulls the TTL from the IP header.
 - **Filtering out noise.** A raw ICMP socket sees every ICMP packet on the machine, including its own outgoing request on loopback and replies meant for other ping programs. Replies are matched on the identifier, which is set from the process ID.
+
+<figure class="shot">
+  <img src="/dev/work/ping-code.png" width="800" height="518" loading="lazy" alt="C++ excerpt from wait_for_reply: skip packets too short for an ICMP header, skip the program's own echo request and replies addressed to other ping programs, then read the TTL from byte 8 of the IPv4 header." />
+  <figcaption>From my receive loop: finding the ICMP header inside the raw IPv4 packet and ignoring traffic that isn't ours.</figcaption>
+</figure>
 
 ## Trade-off
 

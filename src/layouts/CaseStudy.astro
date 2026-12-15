@@ -65,5 +65,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .prose :global(.flow li.arrow) { border: 0; background: none; padding: 0; color: var(--muted); font-family: var(--mono); font-weight: 400; }
   .prose :global(.flow li.key) { background: var(--accent); border-color: var(--accent); color: #fff; }
   .prose :global(.callout) { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 4px 22px; margin-top: 32px; }
+  .prose :global(.shot) { margin: 28px 0; }
+  .prose :global(.shot img) { width: 100%; height: auto; border-radius: 10px; display: block; }
+  .prose :global(.shot figcaption) { font-size: 14px; color: var(--muted); margin-top: 8px; }
   @media (max-width: 960px) { .meta { position: static; } }
 </style>

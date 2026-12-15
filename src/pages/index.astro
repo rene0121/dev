@@ -17,6 +17,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <div class="actions">
       <a class="btn btn-primary" href={`${base}/Rene-Hofilena-Resume.pdf`}>Download resume</a>
       <a class="btn" href={person.github}>GitHub</a>
+      {person.linkedin && <a class="btn" href={person.linkedin}>LinkedIn</a>}
       <a class="btn" href={`mailto:${person.email}`}>Email me</a>
     </div>
     <dl class="facts">
